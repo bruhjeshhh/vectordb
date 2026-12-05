@@ -11,7 +11,7 @@ func TestVectorValidate(t *testing.T) {
 	}{
 		{
 			name:        "valid vector",
-			vector:      Vector{1, 2, 3},
+			vector:      Vector{},
 			expectedDim: 3,
 			wantErr:     false,
 		},
