@@ -15,7 +15,7 @@ func Euclidean(a, b vector.Vector) float32 {
 	return float32(math.Sqrt(float64(sum)))
 }
 
-func CosineSimilarity(a, b vector.Vector) (float32, error) {
+func CosineSimilarity(a, b vector.Vector) float32 {
 	var dotProduct, normsA, normsB float32
 	for i := 0; i < len(a); i++ {
 		dotProduct += a[i] * b[i]
@@ -24,11 +24,11 @@ func CosineSimilarity(a, b vector.Vector) (float32, error) {
 	}
 
 	if normsA == 0 || normsB == 0 {
-		return 0.0, nil
+		return 0
 	}
 
 	dotProducts := float64(dotProduct)
 	normA := float64(normsA)
 	normB := float64(normsB)
-	return float32(dotProducts / (math.Sqrt(normA) * math.Sqrt(normB))), nil
+	return float32(dotProducts / (math.Sqrt(normA) * math.Sqrt(normB)))
 }

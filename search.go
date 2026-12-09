@@ -26,13 +26,9 @@ func (db *VectorDB) Search(query vector.Vector, k int) ([]SearchResult, error) {
 
 	results := make([]SearchResult, 0, len(db.vectors))
 	for _, v := range db.vectors {
-		score, err := distance.CosineSimilarity(query, v)
-		if err != nil {
-			return nil, err
-		}
 		results = append(results, SearchResult{
 			Vector: v,
-			Score:  score,
+			Score:  distance.CosineSimilarity(query, v),
 		})
 	}
 
